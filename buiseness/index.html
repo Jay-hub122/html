@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route 6ix Snack Corner | Mandaluyong City</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #0f0f0e; color: #f3f4f6; }
+        .hero-bg { background: linear-gradient(rgba(15,15,14,0.85), rgba(15,15,14,0.95)), url('image_b59760.jpg') center/cover; }
+    </style>
+</head>
+<body class="scroll-smooth">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-amber-500 text-black text-xs md:text-sm font-bold py-2 px-4 text-center sticky top-0 z-50 shadow-md">
+        🚀 Open Daily 12:00 PM - 12:00 AM! We accept GCASH, CASH, & Bank Transfers.
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-[#161615] border-b border-neutral-800 py-4 px-6 md:px-12 flex justify-between items-center sticky top-[36px] z-40">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl font-black tracking-wider text-amber-500 font-[Impact]">ROUTE 6IX</span>
+            <span class="bg-neutral-800 text-[10px] text-amber-400 font-bold px-2 py-0.5 rounded border border-neutral-700">SNACK CORNER</span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-sm font-semibold tracking-wide text-neutral-300">
+            <a href="#home" class="hover:text-amber-500 transition">Home</a>
+            <a href="#menu" class="hover:text-amber-500 transition">Our Menu</a>
+            <a href="#about" class="hover:text-amber-500 transition">About Us</a>
+            <a href="#contact" class="hover:text-amber-500 transition">Find Us</a>
+        </nav>
+        <button onclick="toggleCart()" class="relative bg-amber-500 text-black font-bold px-4 py-2 rounded-full hover:bg-amber-400 transition flex items-center gap-2 text-sm shadow-lg shadow-amber-500/10 cursor-pointer">
+            <i class="fa-solid fa-basket-shopping"></i> My Order
+            <span id="cart-count" class="bg-black text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center absolute -top-2 -right-1 font-bold">0</span>
+        </button>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section id="home" class="hero-bg min-h-[85vh] flex flex-col justify-center items-center text-center px-4 py-16 border-b border-neutral-900">
+        <span class="text-amber-500 font-bold uppercase tracking-widest text-xs md:text-sm mb-3 bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/20">Exploring Mandaluyong's Hidden Gems</span>
+        <h1 class="text-4xl md:text-7xl font-extrabold text-white tracking-tight max-w-4xl leading-tight mb-6">
+            Satisfy Your Late Night <br><span class="text-amber-500 text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Snack Cravings</span>
+        </h1>
+        <p class="text-neutral-400 max-w-xl text-sm md:text-base mb-8 leading-relaxed">
+            From juicy premium burgers and overloaded cheesy nachos to premium ice-cold milktea blends. Perfect food, perfect vibe, and always worth the price!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 w-full justify-center px-4">
+            <a href="#menu" class="bg-amber-500 text-black font-bold px-8 py-4 rounded-xl hover:bg-amber-400 transition text-center shadow-lg shadow-amber-500/20">🔥 Browse Menu & Order</a>
+            <a href="https://facebook.com" target="_blank" class="bg-neutral-800 border border-neutral-700 text-white font-bold px-8 py-4 rounded-xl hover:bg-neutral-700 transition text-center flex items-center justify-center gap-2">
+                <i class="fa-brands fa-facebook text-blue-500 text-lg"></i> Message Us on FB
+            </a>
+        </div>
+    </section>
+
+    <!-- Menu & Ordering Section -->
+    <section id="menu" class="py-20 px-4 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-3">Our Main Menu</h2>
+            <p class="text-neutral-400 text-sm md:text-base">Tap your favorites to build your custom snack delivery box</p>
+            
+            <!-- Category Filtering Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mt-8">
+                <button onclick="filterMenu('all')" class="cat-btn bg-amber-500 text-black text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">All Items</button>
+                <button onclick="filterMenu('burgers')" class="cat-btn bg-neutral-900 border border-neutral-800 text-neutral-400 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-neutral-800 transition cursor-pointer">Burgers</button>
+                <button onclick="filterMenu('milktea')" class="cat-btn bg-neutral-900 border border-neutral-800 text-neutral-400 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-neutral-800 transition cursor-pointer">Milktea</button>
+                <button onclick="filterMenu('streetfoods')" class="cat-btn bg-neutral-900 border border-neutral-800 text-neutral-400 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-neutral-800 transition cursor-pointer">Streetfoods</button>
+                <button onclick="filterMenu('fingerfoods')" class="cat-btn bg-neutral-900 border border-neutral-800 text-neutral-400 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-neutral-800 transition cursor-pointer">Sides & Drinks</button>
+            </div>
+        </div>
+
+        <!-- Menu Grid Layout -->
+        <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically Rendered Menu Cards appear here via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Services & Features Info Bar -->
+    <section id="about" class="bg-[#141413] border-y border-neutral-900 py-16 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-motorcycle"></i></div>
+                <h4 class="text-white font-bold text-sm mb-1">Easy Delivery</h4>
+                <p class="text-neutral-500 text-xs">Waze/Lalamove options available</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-moon"></i></div>
+                <h4 class="text-white font-bold text-sm mb-1">Midnight Bites</h4>
+                <p class="text-neutral-500 text-xs">Serving hot until 12:00 AM daily</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-wallet"></i></div>
+                <h4 class="text-white font-bold text-sm mb-1">GCash Ready</h4>
+                <p class="text-neutral-500 text-xs">Quick cashless mobile checkouts</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-user-group"></i></div>
+                <h4 class="text-white font-bold text-sm mb-1">Group Platters</h4>
+                <p class="text-neutral-500 text-xs">Combos tailored for family snack time</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Operating Map Contact Block -->
+    <section id="contact" class="py-20 px-4 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <span class="text-amber-500 font-bold uppercase tracking-wider text-xs block mb-2">Visit Route 6ix</span>
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-6">Located in the Heart of Metro Manila</h3>
+            
+            <div class="space-y-4 text-neutral-300 text-sm md:text-base">
+                <div class="flex items-start gap-3 bg-neutral-900/50 p-4 rounded-xl border border-neutral-800">
+                    <i class="fa-solid fa-location-dot text-amber-500 mt-1 text-lg"></i>
+                    <div>
+                        <strong class="text-white block mb-0.5">Store Address:</strong>
+                        2 Laura, Mandaluyong City, 1550 Kalakhang Maynila <br>
+                        <span class="text-xs text-neutral-500 font-mono">Pin Details: Route 6ix Snack Corner via Waze / Lalamove / Grab</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-neutral-900/50 p-4 rounded-xl border border-neutral-800">
+                    <i class="fa-solid fa-phone text-amber-500 text-lg"></i>
+                    <div>
+                        <strong class="text-white block mb-0.5">Mobile Contact hotline:</strong>
+                        0905 393 9334
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-neutral-900 p-3 rounded-2xl border border-neutral-800 shadow-2xl relative group overflow-hidden h-72 md:h-96 flex items-center justify-center">
+            <div class="absolute inset-0 bg-neutral-950 flex flex-col justify-center items-center text-center p-6">
+                <i class="fa-solid fa-map-location-dot text-4xl text-neutral-700 mb-3"></i>
+                <h5 class="text-white font-bold mb-1">Interactive Google Maps View</h5>
+                <p class="text-neutral-500 text-xs max-w-xs mb-4">Route 6ix Snack Corner, situated on Laura Street near Florante intersection.</p>
+                <a href="https://google.com/maps" target="_blank" class="bg-amber-500 text-black text-xs font-bold px-4 py-2 rounded-lg hover:bg-amber-400 transition">Get Live Directions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Footer Block -->
+    <footer class="bg-[#0a0a09] border-t border-neutral-900 py-8 px-6 text-center text-xs text-neutral-500">
+        <p class="mb-2">&copy; 2026 Route 6ix Snack Corner. All Rights Reserved.</p>
+        <p>Menu options, visuals and pricing matching store declarations on image_b593bf.jpg, image_b59760.jpg, and image_b5977f.jpg.</p>
+    </footer>
+
+    <!-- Interactive Shopping Cart Drawer Interface Modals -->
+    <div id="cart-drawer" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden flex justify-end">
+        <div class="bg-[#141413] w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl border-l border-neutral-800 animate-slide-left">
+            <div>
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-neutral-800">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-basket-shopping text-amber-500"></i> Selected Snacks</h3>
+                    <button onclick="toggleCart()" class="text-neutral-400 hover:text-white text-xl cursor-pointer">&times;</button>
+                </div>
+                <div id="cart-items" class="space-y-4 max-h-[55vh] overflow-y-auto pr-2">
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-800 pt-4 bg-[#141413]">
+                <div class="flex justify-between text-neutral-400 text-sm mb-2">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal" class="text-white font-bold">₱0.00</span>
+                </div>
+                <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 mb-4 text-xs text-neutral-400 space-y-1">
+                    <p class="text-amber-500 font-semibold mb-1">💳 Settlement Account Info:</p>
+                    <p>GCash / Bank Transfer: <span class="text-white font-mono select-all font-bold">0905 393 9334</span></p>
+                    <p class="text-[10px] text-neutral-500">Clicking finish generates a message layout clipboard text string to copy over directly onto FB Messenger channels.</p>
+                </div>
+                <button onclick="checkoutOrder()" class="w-full bg-amber-500 text-black font-extrabold py-3.5 rounded-xl hover:bg-amber-400 transition tracking-wide text-sm cursor-pointer shadow-lg shadow-amber-500/10">
+                    📋 Copy Order Text & Go to Facebook
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Business Application Programming Logic Logic Script -->
+    <script>
+        const menuData = [
+            { id: 1, name: "Hunger Fuel 61 Combo", price: 139, desc: "1 Choice of Medio Milktea + Classic Burger + Fries", cat: "burgers" },
+            { id: 2, name: "Route Treat M1", price: 139, desc: "Milktea options Combo pack - Medio size base tier configuration", cat: "milktea" },
+            { id: 3, name: "Route Treat 82 (Streetfoods)", price: 189, desc: "20pcs Fish Ball + 10pcs Kikiam + 3pcs Lumpia + 5pcs Fried Siomai + Milktea Medio", cat: "streetfoods" },
+            { id: 4, name: "The 6ix Special", price: 69, desc: "Premium Lemonade served with dynamic French Fry layout toppings", cat: "fingerfoods" },
+            { id: 5, name: "Classic Burger", price: 39, desc: "Perfectly seasoned juicy homemade meat patty sandwich", cat: "burgers" },
+            { id: 6, name: "Cheese Burger", price: 45, desc: "Quality juicy classic meat base layered with melted savory cheese slice", cat: "burgers" },
+            { id: 7, name: "Hamburger", price: 29, desc: "Juicy, meaty, and completely satisfying budget treat", cat: "burgers" },
+            { id: 8, name: "Chicken Burger", price: 69, desc: "Crispy seasoned golden chicken breast slice topped with premium dressings", cat: "burgers" },
+            { id: 9, name: "Hawaiian Burger", price: 59, desc: "Flavored with signature barbecue sauce, sweet pineapple rings, and cheese", cat: "burgers" },
+            { id: 10, name: "Double Patty Burger", price: 49, desc: "A double classic style pairing stacked high with crisp lettuce slices", cat: "burgers" },
+            { id: 11, name: "Overloaded Cheesy Nacho Platter", price: 89, desc: "Rich and filling signature cheesy penny standard nacho chips platter", cat: "fingerfoods" },
+            { id: 12, name: "Premium Beef Nachos Supreme", price: 99, desc: "Epic beef nachos layout elevated with gourmet premium flavor layers", cat: "fingerfoods" },
+            { id: 13, name: "Medio Milktea Cups Trio Blend", price: 79, desc: "Available variations: Watermelon, Taro, Okinawa, Chocolate, Dark Choco, Red Velvet, Matcha", cat: "milktea" },
+            { id: 14, name: "Grande Milktea Premium Series", price: 99, desc: "Upgraded 22oz large size lineup for maximum refreshing snack pairings", cat: "milktea" }
+        ];
+
+        let cart = {};
+
+        function renderMenu(items) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = items.map(item => `
+                <div class="bg-[#161615] border border-neutral-800 rounded-2xl p-5 hover:border-neutral-700 transition flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start gap-4 mb-2">
+                            <h3 class="text-white font-bold text-base md:text-lg group-hover:text-amber-400 transition">${item.name}</h3>
+                            <span class="text-amber-500 font-mono font-extrabold text-base whitespace-nowrap">₱${item.price}</span>
+                        </div>
+                        <p class="text-neutral-400 text-xs leading-relaxed mb-6">${item.desc}</p>
+                    </div>
+                    <button onclick="addToCart(${item.id})" class="w-full bg-neutral-900 border border-neutral-800 text-white hover:bg-amber-500 hover:text-black font-bold py-2.5 rounded-xl transition text-xs tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus text-[10px]"></i> Add To Basket
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(category) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn bg-neutral-900 border border-neutral-800 text-neutral-400 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-neutral-800 transition cursor-pointer";
+            });
+            event.target.className = "cat-btn bg-amber-500 text-black text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition cursor-pointer";
+            
+            if(category === 'all') {
+                renderMenu(menuData);
+            } else {
+                renderMenu(menuData.filter(i => i.cat === category));
+            }
+        }
+
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            cart[id] += delta;
+            if (cart[id] <= 0) delete cart[id];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsContainer = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            
+            let totalCount = 0;
+            let subtotal = 0;
+            let html = '';
+
+            Object.keys(cart).forEach(id => {
+                const item = menuData.find(m => m.id == id);
+                const qty = cart[id];
+                totalCount += qty;
+                subtotal += item.price * qty;
+
+                html += `
+                    <div class="flex justify-between items-center bg-neutral-900/50 p-3 rounded-xl border border-neutral-800/60">
+                        <div class="max-w-[60%]">
+                            <h5 class="text-white text-xs font-bold truncate">${item.name}</h5>
+                            <p class="text-amber-500 text-xs font-mono font-semibold mt-0.5">₱${item.price * qty}</p>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-neutral-950 px-2.5 py-1.5 rounded-lg border border-neutral-800">
+                            <button onclick="changeQty(${id}, -1)" class="text-neutral-400 hover:text-white font-bold text-xs cursor-pointer px-1">-</button>
+                            <span class="text-white text-xs font-bold font-mono min-w-[12px] text-center">${qty}</span>
+                            <button onclick="changeQty(${id}, 1)" class="text-neutral-400 hover:text-white font-bold text-xs cursor-pointer px-1">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            countEl.innerText = totalCount;
+            subtotalEl.innerText = `₱${subtotal.toFixed(2)}`;
+            itemsContainer.innerHTML = html || `<div class="text-center text-neutral-600 text-xs py-12"><i class="fa-solid fa-basket-shopping text-2xl mb-2 block text-neutral-700"></i>Your basket is empty.</div>`;
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function checkoutOrder() {
+            if(Object.keys(cart).length === 0) return alert("Please select items to add to your order first.");
+            
+            let summaryText = "🍱 ROUTE 6IX SNACK CORNER ORDER SUMMARY:\n\n";
+            let grandTotal = 0;
+            
+            Object.keys(cart).forEach(id => {
+                const item = menuData.find(m => m.id == id);
+                summaryText += `• ${cart[id]}x ${item.name} (₱${item.price * cart[id]})\n`;
+                grandTotal += item.price * cart[id];
+            });
+            
+            summaryText += `\n💰 TOTAL DUE: ₱${grandTotal.toFixed(2)}`;
+            summaryText += `\n📍 PIN LOCATION: Route 6ix Snack Corner, 2 Laura, Mandaluyong City`;
+            
+            navigator.clipboard.writeText(summaryText).then(() => {
+                alert("✨ Order text formatting successfully copied to your clipboard!\n\nPaste it directly into the Facebook Messenger screen to finalize delivery setup details with the crew.");
+                window.open('https://facebook.com', '_blank');
+            });
+        }
+
+        renderMenu(menuData);
+    </script>
+</body>
+</html>
